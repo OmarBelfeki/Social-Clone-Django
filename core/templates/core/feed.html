@@ -1,0 +1,15 @@
+<h1>Feed</h1>
+<a href="{% url 'create_post' %}">New Post</a>
+{% for post in posts %}
+<div style="border:1px solid #ccc; padding:10px; margin:10px;">
+    <p><b>{{ post.author.username }}</b>: {{ post.content }}</p>
+    <p>{{ post.likes.count }} Likes | {{ post.comments.count }} Comments</p>
+    <a href="{% url 'like_post' post.id %}">Like</a> |
+    <form method="POST" action="{% url 'comment_post' post.id %}">
+        {% csrf_token %}
+        <input type="text" name="text" placeholder="Add comment">
+        <button type="submit">Comment</button>
+    </form>
+</div>
+
+{% endfor %}
